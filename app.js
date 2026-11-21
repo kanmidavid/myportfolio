@@ -80,6 +80,29 @@
     </div>`;
   }
 
+  /* showreel: autoplay muted loop, only while on screen. Hidden if the file is missing. */
+  function initReel(src) {
+    const reel = document.getElementById("reel");
+    if (!reel || !src) return;
+    const v = reel.querySelector("video");
+    v.muted = true; v.loop = true; v.autoplay = true;
+    v.addEventListener("loadeddata", () => {
+      reel.classList.add("ok");
+      v.play().catch(() => {});
+    });
+    v.src = src;
+    // play only while on screen, pause when scrolled away
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        });
+      }, { threshold: 0.25 }).observe(reel);
+    }
+  }
+  if (page === "motion") initReel(S.motionShowreel);
+
   /* ---------- HOME ---------- */
   if (page === "home") {
     const track = document.getElementById("track");
@@ -105,25 +128,7 @@
       trusted.hidden = false;
     }
 
-    const reel = document.getElementById("reel");
-    if (reel && S.showreel) {
-      const v = reel.querySelector("video");
-      v.muted = true; v.loop = true; v.autoplay = true;
-      v.addEventListener("loadeddata", () => {
-        reel.classList.add("ok");
-        v.play().catch(() => {});
-      });
-      v.src = S.showreel;
-      // play only while on screen, pause when scrolled away
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver((entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) v.play().catch(() => {});
-            else v.pause();
-          });
-        }, { threshold: 0.25 }).observe(reel);
-      }
-    }
+    initReel(S.showreel);
 
     const tiles = document.getElementById("tiles");
     if (tiles) {

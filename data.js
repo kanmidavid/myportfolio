@@ -26,6 +26,7 @@ window.SITE = {
     website: ""
   },
   showreel: "assets/videos/showreel.mp4", // optional: hidden if the file is missing
+  motionShowreel: "assets/videos/motion-showreel-2025.mp4", // top of the Motion Design page; hidden if the file is missing
   tools: [
     "CapCut", "After Effects", "Premiere Pro", "DaVinci Resolve", "Cinema 4D", "Blender",
     "Higgsfield", "Kling AI", "Seedance", "Nano Banana Pro"
@@ -121,6 +122,17 @@ window.PROJECTS = [
   /* ===================== MOTION DESIGN ===================== */
   {
     cat: "motion",
+    title: "Motion Design Showreel 2025",
+    client: "Personal showreel",
+    year: "2025",
+    role: "Motion designer",
+    tools: ["After Effects"],
+    video: "assets/videos/motion-showreel-2025.mp4",
+    poster: "",
+    brief: "A showreel of my 2025 motion design work, designed and animated in After Effects. It brings together my best motion work from the year, cut to a steady rhythm so the pacing, timing and craft are easy to see in under a minute."
+  },
+  {
+    cat: "motion",
     title: "Fiscal Guard: Motion Design",
     client: "Fiscal Guard",
     year: "2026",
@@ -173,6 +185,30 @@ window.PROJECTS = [
     video: "assets/videos/framer-logoanimation-motion.mp4",
     poster: "",
     brief: "A recreation of Framer's logo animation, made as a study in timing, easing and shape motion. Not a client project. Framer's logo and brand belong to Framer."
+  },
+
+  {
+    cat: "motion",
+    title: "Moolah: Vertical Motion (Recreation)",
+    client: "Personal study",
+    year: "2025",
+    ratio: "9:16",
+    role: "Motion designer",
+    tools: ["After Effects"],
+    video: "assets/videos/moolah-vertical-motion.mp4",
+    poster: "",
+    brief: "A short 9:16 motion piece recreating Moolah's motion style, rebuilt from scratch in After Effects as a study in timing, easing and layout for vertical, short-form viewing. Not a client project. Moolah's name, brand and original design belong to Moolah."
+  },
+  {
+    cat: "motion",
+    title: "DripJobs: Motion Design",
+    client: "DripJobs",
+    year: "2025",
+    role: "Motion designer",
+    tools: ["After Effects"],
+    video: "assets/videos/dripjobs-motion.mp4",
+    poster: "",
+    brief: "A motion design piece for DripJobs, a software platform for contractors. Designed and animated in After Effects to explain the product clearly and keep it engaging, with clean, purposeful motion that supports the message."
   },
 
   /* ========================= AI VIDEOS ========================= */
