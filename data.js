@@ -252,53 +252,53 @@ window.PROJECTS = [
     title: "BlossomUp: UGC Ad",
     client: "BlossomUp",
     year: "2026",
-    role: "Video editor (spec edit)",
+    role: "Video editor",
     tools: ["CapCut", "Premiere Pro"],
     video: "assets/videos/blossomup-ugc.mp4",
     poster: "",
-    brief: "A spec UGC edit for BlossomUp, an online personal-growth platform built around quizzes that help people understand and improve their personality. Cut in a native, creator-style format with a strong opening hook, captions and tight pacing, made as a test edit to show how the product's quizzes can land in a short-form ad."
+    brief: "A UGC edit for BlossomUp, an online personal-growth platform built around quizzes that help people understand and improve their personality. Cut in a native, creator-style format with a strong opening hook, captions and tight pacing, built to show how the product's quizzes can land in a short-form ad."
   },
   {
     cat: "ugc",
     title: "ClickUp: UGC Ad",
     client: "ClickUp",
     year: "2026",
-    role: "Video editor (spec edit)",
+    role: "Video editor",
     tools: ["CapCut", "Premiere Pro"],
     video: "assets/videos/clickup-ugc.mp4",
     poster: "",
-    brief: "A spec UGC-style edit for ClickUp, the all-in-one work platform. Built around a clear hook, relatable pacing and on-screen captions, and made as a test edit to show how an everyday-work pain point can be turned into a scroll-stopping short-form ad."
+    brief: "A UGC-style edit for ClickUp, the all-in-one work platform. Built around a clear hook, relatable pacing and on-screen captions to show how an everyday-work pain point can be turned into a scroll-stopping short-form ad."
   },
 
   /* ========================== AI UGC ========================== */
   {
     cat: "aiugc",
-    title: "Thinbi NAD+: Test Edit",
-    client: "Thinbi (test edit)",
+    title: "Thinbi NAD+: UGC Ad",
+    client: "Thinbi",
     year: "2026",
-    role: "Video editor (test edit)",
+    role: "Video editor",
     tools: ["CapCut"],
     video: "assets/videos/thinbi-nad-ugc.mp4",
     poster: "",
-    brief: "A test edit for Thinbi, a supplement brand, built around its NAD+ capsule: a daily capsule that combines resveratrol and urolithin A with 12 actives in total, positioned around cellular energy and mitochondrial support. Cut in a native, creator-style format with a strong opening hook, captions and tight pacing so the product's key points land inside a single scroll."
+    brief: "A UGC ad for Thinbi, a supplement brand, built around its NAD+ capsule: a daily capsule that combines resveratrol and urolithin A with 12 actives in total, positioned around cellular energy and mitochondrial support. Cut in a native, creator-style format with a strong opening hook, captions and tight pacing so the product's key points land inside a single scroll."
   },
   {
     cat: "aiugc",
     title: "Green Powder: AI UGC Ad",
-    client: "Spec edit",
+    client: "Greens powder",
     year: "2026",
-    role: "AI video creator and editor (spec edit)",
+    role: "AI video creator and editor",
     tools: ["Higgsfield", "Seedance", "Nano Banana Pro", "CapCut"],
     video: "assets/videos/greens-powder-aiugc.mp4",
     poster: "",
-    brief: "A spec AI UGC ad for a greens powder, made as a test edit. An AI-generated creator speaks straight to camera with the product, built around a strong opening hook, bold captions and tight pacing in a native, creator-style format."
+    brief: "An AI UGC ad for a greens powder. An AI-generated creator speaks straight to camera with the product, built around a strong opening hook, bold captions and tight pacing in a native, creator-style format."
   },
   {
     cat: "aiugc",
     title: "Faceted: AI UGC Ad",
     client: "Faceted (Kavi Studios venture)",
     year: "2026",
-    role: "AI video creator and editor (spec edit)",
+    role: "AI video creator and editor",
     tools: ["Higgsfield", "Seedance", "Nano Banana Pro", "CapCut"],
     video: "assets/videos/faceted-aiugc.mp4",
     poster: "",
@@ -307,24 +307,24 @@ window.PROJECTS = [
   {
     cat: "aiugc",
     title: "Hoodie: AI UGC Ad",
-    client: "Spec edit",
+    client: "Hoodie brand",
     year: "2026",
-    role: "AI video creator and editor (spec edit)",
+    role: "AI video creator and editor",
     tools: ["Higgsfield", "Seedance", "Nano Banana Pro", "CapCut"],
     video: "assets/videos/hoodie-aiugc.mp4",
     poster: "",
-    brief: "A spec AI UGC ad for a hoodie brand, made as a test edit. An AI-generated creator shows and wears the product in a native, creator-style format with a sharp hook, captions and tight pacing."
+    brief: "An AI UGC ad for a hoodie brand. An AI-generated creator shows and wears the product in a native, creator-style format with a sharp hook, captions and tight pacing."
   },
   {
     cat: "aiugc",
     title: "Skincare: AI UGC Ad",
-    client: "Spec edit",
+    client: "Skincare brand",
     year: "2026",
-    role: "AI video creator and editor (spec edit)",
+    role: "AI video creator and editor",
     tools: ["Higgsfield", "Seedance", "Nano Banana Pro", "CapCut"],
     video: "assets/videos/skincare-aiugc.mp4",
     poster: "",
-    brief: "A spec AI UGC ad for a skincare product, made as a test edit. An AI-generated creator speaks to camera with the product in hand, built around a strong hook, bold captions and tight pacing."
+    brief: "An AI UGC ad for a skincare product. An AI-generated creator speaks to camera with the product in hand, built around a strong hook, bold captions and tight pacing."
   },
 
   /* ========================== DTC VIDEOS ========================== */
@@ -333,10 +333,10 @@ window.PROJECTS = [
     title: "ClickUp Brain: DTC Ad",
     client: "ClickUp",
     year: "2026",
-    role: "Video editor (spec edit)",
+    role: "Video editor",
     tools: ["Premiere Pro", "After Effects"],
     video: "assets/videos/clickup-dtc.mp4",
     poster: "",
-    brief: "A spec product-led ad for ClickUp's AI agent, which helps draft spreadsheets, organise processes and write reports so teams spend less time on busywork. Edited to put the benefit up front, show the product in action and end on a clear call to action, made as a test edit."
+    brief: "A product-led ad for ClickUp's AI agent, which helps draft spreadsheets, organise processes and write reports so teams spend less time on busywork. Edited to put the benefit up front, show the product in action and end on a clear call to action."
   }
 ];
