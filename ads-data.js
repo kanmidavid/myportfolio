@@ -15,6 +15,12 @@ window.ADS = {
      It then shows next to the main number and on the AI UGC page header. */
   thirtyDay: { on: false, big: "10M+", label: "views in 30 days" },
 
+  /* "Trusted by" logos at the top of the AI UGC and Ad Work pages.
+     Put the logo file in assets/logos/ with this exact name. If the file is missing, the brand name shows as text instead. */
+  trusted: [
+    { name: "ElevenLabs", logo: "assets/logos/elevenlabs.png", url: "" }
+  ],
+
   /* The four proof cards under the home page hero */
   stats: [
     { n: "106M+", l: "views generated", hero: true },

@@ -108,6 +108,17 @@
     </div>`;
   };
 
+  const trustedHTML = () => {
+    const T = A.trusted || [];
+    if (!T.length) return "";
+    const items = T.map((t) => {
+      const n = esc(t.name);
+      const inner = `<img src="${esc(t.logo)}" alt="${n}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wm',textContent:this.alt}))">`;
+      return t.url ? `<a class="tb-logo" href="${esc(t.url)}" target="_blank" rel="noopener">${inner}</a>` : `<span class="tb-logo">${inner}</span>`;
+    }).join("");
+    return `<div class="trust-badge"><span class="mono">Trusted by</span>${items}</div>`;
+  };
+
   const cardHTML = (p, i, chip) => `
     <button class="card" data-i="${i}" aria-label="Play ${esc(p.title)}">
       <div class="thumb" style="aspect-ratio:${ratioCSS(p.ratio)}">
@@ -241,6 +252,8 @@
   /* ---------- AD WORK PAGE: AI UGC + UGC + DTC on one page ---------- */
   if (page === "ads") {
     const hp = $("ads-proof");
+    const tb = $("ads-trusted");
+    if (tb) tb.innerHTML = trustedHTML();
     if (hp) hp.innerHTML = proofHTML() + `<p class="statnote">${esc((A.views || {}).note || "")}</p>`;
     const host = $("ad-sections"), jump = $("jump");
     AVAIL().then(({ by }) => {
@@ -288,7 +301,7 @@
   if (C[page]) {
     const c = C[page];
     const isAd = AD_CATS.indexOf(page) >= 0;
-    $("head").innerHTML = `<div class="wrap"><span class="num mono">${c.num}</span><h1>${c.title}</h1>
+    $("head").innerHTML = `<div class="wrap">${page === "aiugc" ? trustedHTML() : ""}<span class="num mono">${c.num}</span><h1>${c.title}</h1>
       ${isAd ? proofHTML() : ""}
       <p>${c.blurb}</p>
       ${isAd ? `<div class="head-links"><a class="btn solid" href="ads.html">See all ad work →</a><a class="btn" href="workflow.html">How I make them</a></div>` : ""}
