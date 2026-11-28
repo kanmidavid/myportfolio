@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kanmi David | Video Editor, Motion Designer &amp; AI Video Creator</title>
-<meta name="description" content="Kanmi David is a professional video editor and motion designer. Reels, talking head videos, event recaps, UGC and DTC ads, motion design and AI video. Founder of Kavi Studios.">
+<title>Kanmi David | Video Ads for DTC Brands: AI UGC, UGC &amp; Motion</title>
+<meta name="description" content="Kanmi David makes AI UGC, UGC and DTC video ads for e-commerce brands. 106M+ views generated. Also motion design, talking head videos and event recaps. Founder of Kavi Studios.">
 <meta name="theme-color" content="#f6f5f1">
 <script>try{var t=localStorage.getItem("kd-theme");document.documentElement.dataset.theme=(t==="dark"||t==="light")?t:"light"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,18 +13,19 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav"></header>
-<main>
+<main id="main">
   <section class="hero">
     <div class="wrap">
       <div>
-        <div class="hello mono"><i></i> Open for projects</div>
-        <h1>I make things <span class="hl">move</span>, <em>sell</em>, and stop thumbs.</h1>
-        <p class="sub">Professional video editor, motion designer, and AI video creator.</p>
-        <p class="studio mono">Founder, Kavi Studios · Abuja → Worldwide</p>
+        <div class="hello mono"><i></i> Open for DTC brands &amp; full-time video roles</div>
+        <h1>Video ads that stop the scroll <em>and sell.</em></h1>
+        <p class="sub">AI UGC, UGC and DTC video ads for e-commerce brands. Hook-first, paced for attention, built to convert.</p>
+        <p class="studio mono">Kanmi David · Creative Director, Kavi Studios · Abuja → Worldwide</p>
         <div class="cta-row">
-          <a class="btn solid" href="#work">See the work ↓</a>
-          <a class="btn" href="#contact">Let's talk</a>
+          <a class="btn solid" href="#ads">Watch the ads ↓</a>
+          <a class="btn" href="workflow.html">How I make them</a>
         </div>
       </div>
       <div class="portrait">
@@ -33,19 +34,62 @@
         <span class="sticker b">AI-native. Human-directed.</span>
       </div>
     </div>
+    <div class="wrap hero-proof">
+      <div class="statbar" id="statbar" role="list"></div>
+      <p class="statnote" id="statnote"></p>
+    </div>
   </section>
 
-  <div class="marquee"><div class="track" id="track"></div></div>
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 
   <section class="wrap" style="padding-top:50px;padding-bottom:0">
-    <div class="reel" id="reel"><video controls muted loop autoplay playsinline preload="auto"></video></div>
+    <div class="reel" id="reel"><video controls muted loop autoplay playsinline preload="auto" aria-label="Showreel"></video></div>
   </section>
 
-  <section id="work">
+  <section id="ads">
     <div class="wrap">
-      <div class="eyebrow mono">Pick your lane</div>
-      <h2 class="big">Every format.<br>One editor.</h2>
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow mono">Watch first</div>
+          <h2 class="big">The ads.</h2>
+          <p class="lead">AI UGC, UGC and DTC videos made for Meta and TikTok.</p>
+        </div>
+        <a class="btn solid" href="ads.html">See all ad work →</a>
+      </div>
+      <div class="grid uniform" id="featured"></div>
+    </div>
+  </section>
+
+  <section class="why-sec" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow mono">Why me</div>
+          <h2 class="big">Ads are won in<br>the first 3 seconds.</h2>
+          <p class="lead">This is the system I use on every video.</p>
+        </div>
+        <a class="btn" href="workflow.html">See my full workflow →</a>
+      </div>
+      <div class="why" id="why"></div>
+      <div class="band">
+        <div><b>Want to see it working?</b><span>Every video is on one page.</span></div>
+        <a class="btn solid" href="ads.html">Watch the videos →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="more">
+    <div class="wrap">
+      <div class="eyebrow mono">Beyond ads</div>
+      <h2 class="big">The full range.</h2>
       <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+
+  <section class="trusted" id="trusted" hidden>
+    <div class="wrap">
+      <div class="eyebrow mono">Trusted by</div>
+      <div class="logos" id="logos"></div>
     </div>
   </section>
 
@@ -54,9 +98,9 @@
       <div>
         <div class="eyebrow mono">About</div>
         <h2 class="big">Edit, animate,<br>generate. Ship.</h2>
-        <p>I'm Kanmi, a professional video editor and motion designer with close to seven years behind After Effects. I edit high-performing reels, talking head videos and event recaps, and I now run Kavi Studios, an AI-native studio making brand films, campaign videos and social ads for brands across Africa and beyond.</p>
+        <p>I'm Kanmi, a video editor and creative director with close to seven years behind After Effects. I make AI UGC, UGC and DTC video ads for e-commerce brands, and I run Kavi Studios, an AI-native studio making brand films, campaign videos and social ads for brands across Africa and beyond.</p>
         <p>Editing came first. Motion graphics, then AI video and AI UGC, came on top of it, so everything I make starts with an editor's instincts: pacing, story and the first three seconds.</p>
-        <p>Lately I'm also cutting UGC and DTC ads built for the scroll: sharp hooks, clean proof, clear offers.</p>
+        <p>I also cut talking head videos and event recaps and make motion design, so a brand can get its ads and the rest of its video from one person.</p>
         <div class="stats" id="stats"></div>
       </div>
       <div>
@@ -69,6 +113,7 @@
 <footer id="contact"></footer>
 <div class="modal" id="modal"></div>
 <script src="data.js"></script>
+<script src="ads-data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

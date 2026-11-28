@@ -1,11 +1,12 @@
 (function () {
-  const S = window.SITE, C = window.CATS, P = window.PROJECTS;
+  const S = window.SITE, C = window.CATS, P = window.PROJECTS, A = window.ADS || {};
   const body = document.body;
-  const page = body.dataset.page || "home"; // home | motion | ai | aiugc | ugc | dtc
+  const page = body.dataset.page || "home"; // home | ads | workflow | aiugc | ugc | dtc | motion | ai | talking | events
+  const AD_CATS = ["aiugc", "ugc", "dtc"];
   const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const ratioCSS = (r) => (r || "16:9").replace(":", " / ");
   const isTall = (r) => { const [w, h] = (r || "16:9").split(":").map(Number); return h > w; };
-  const byCat = (k) => P.filter((p) => p.cat === k);
+  const $ = (id) => document.getElementById(id);
 
   /* availability: only show videos whose file really exists (a missing file never shows a placeholder) */
   const probe = (src) => {
@@ -23,7 +24,6 @@
     rs.forEach(([p, good]) => { if (good) { by[p.cat].push(p); ok.add(p.title); } });
     return { by, ok };
   }));
-
   /* theme: light by default, dark on request, remembered per visitor */
   const root = document.documentElement;
   const KEY = "kd-theme";
@@ -33,7 +33,7 @@
     if (save) { try { localStorage.setItem(KEY, t); } catch (e) {} }
     const m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute("content", t === "dark" ? "#0a0a0a" : "#f6f5f1");
-    const b = document.getElementById("theme-toggle");
+    const b = $("theme-toggle");
     if (b) {
       b.setAttribute("aria-pressed", String(t === "dark"));
       b.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
@@ -45,27 +45,44 @@
   /* cursor glow (visible in dark mode only) */
   const glow = document.createElement("div");
   glow.className = "glow";
+  glow.setAttribute("aria-hidden", "true");
   body.prepend(glow);
   window.addEventListener("pointermove", (e) => { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; });
 
-  /* nav */
-  const nav = document.getElementById("nav");
+  /* nav: the ad work first, then how I work, then everything else under "More work" */
+  const NAV = [
+    ["Ad work", "ads.html", "ads"],
+    ["AI UGC", "ai-ugc.html", "aiugc"],
+    ["UGC", "ugc.html", "ugc"],
+    ["DTC", "dtc.html", "dtc"],
+    ["How I work", "workflow.html", "workflow"],
+    ["More work", "index.html#more", "more"]
+  ];
+  const nav = $("nav");
   if (nav) {
-    const links = Object.entries(C).map(([k, c]) => `<li data-cat="${k}"><a href="${c.page}" class="${page === k ? "on" : ""}">${c.title}</a></li>`).join("");
+    const links = NAV.map(([t, href, key]) => `<li><a href="${href}" ${page === key ? 'class="on" aria-current="page"' : ""}>${t}</a></li>`).join("");
     nav.innerHTML = `<div class="wrap">
-      <a class="logo" href="index.html">Kanmi David<b>.</b></a>
-      <ul>${links}<li><a href="results.html" class="${page === "results" ? "on" : ""}">Results</a></li><li><a class="cta" href="#contact">Contact</a></li></ul>
+      <a class="logo" href="index.html" aria-label="Kanmi David, home">Kanmi David<b>.</b></a>
+      <ul id="nav-list">${links}<li><a class="cta" href="#contact">Contact</a></li></ul>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </div>`;
-    document.getElementById("theme-toggle").addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
+    $("theme-toggle").addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
     setTheme(root.dataset.theme, false);
+    /* Results page: shown in the nav only if results.html exists on the site */
+    fetch("results.html", { method: "HEAD", cache: "no-store" }).then((r) => {
+      if (!r.ok) return;
+      const li = document.createElement("li");
+      li.innerHTML = `<a href="results.html" ${page === "results" ? 'class="on" aria-current="page"' : ""}>Results</a>`;
+      const list = $("nav-list");
+      list.insertBefore(li, list.lastElementChild);
+    }).catch(() => {});
   }
 
   /* footer */
-  const foot = document.getElementById("contact");
+  const foot = $("contact");
   if (foot) {
     const L = S.links || {};
     const btns = [];
@@ -74,15 +91,51 @@
       if (L[k]) btns.push(`<a class="btn" href="${esc(L[k])}" target="_blank" rel="noopener">${n} ↗</a>`);
     });
     foot.innerHTML = `<div class="wrap">
-      <div class="big">Got a brand,<br>a brief, or a <em>wild idea?</em></div>
+      <div class="big">Need video ads<br>that <em>sell?</em></div>
       <div class="row">${btns.join("") || '<span class="mono" style="color:var(--dim)">Contact details coming soon</span>'}</div>
       <small>© ${new Date().getFullYear()} ${esc(S.name)} · ${esc(S.studio)} · AI-native. Human-directed.</small>
     </div>`;
   }
 
+  /* ---------- shared pieces ---------- */
+  let list = []; // the videos the modal steps through
+
+  const proofHTML = (big) => {
+    const v = A.views || {}, t = A.thirtyDay || {};
+    return `<div class="promise">
+      <div class="p-main"><b>${esc(v.big)}</b><span>${esc(v.label)}</span></div>
+      ${t.on ? `<div class="p-main alt"><b>${esc(t.big)}</b><span>${esc(t.label)}</span></div>` : ""}
+    </div>`;
+  };
+
+  const cardHTML = (p, i, chip) => `
+    <button class="card" data-i="${i}" aria-label="Play ${esc(p.title)}">
+      <div class="thumb" style="aspect-ratio:${ratioCSS(p.ratio)}">
+        ${p.poster ? `<img src="${esc(p.poster)}" alt="" loading="lazy">` : ""}
+        <video muted loop playsinline preload="metadata" src="${esc(p.video)}#t=0.5" aria-hidden="true" tabindex="-1"></video>
+        ${chip ? `<span class="chip-cat mono">${esc(chip)}</span>` : ""}
+        <span class="play" aria-hidden="true">▶</span>
+      </div>
+      <div class="meta"><h3>${esc(p.title)}</h3>
+      <div class="sub">${esc([p.client, p.year].filter(Boolean).join(" · "))}</div></div>
+    </button>`;
+
+  const wireCards = (scope, uniform) => {
+    scope.querySelectorAll(".card").forEach((card) => {
+      const thumb = card.querySelector(".thumb");
+      const v = thumb.querySelector("video");
+      if (!uniform) v.addEventListener("loadedmetadata", () => {
+        if (v.videoWidth && v.videoHeight) thumb.style.aspectRatio = v.videoWidth + " / " + v.videoHeight;
+      });
+      card.addEventListener("mouseenter", () => v.play().catch(() => {}));
+      card.addEventListener("mouseleave", () => { v.pause(); v.currentTime = 0.5; });
+      card.addEventListener("click", () => openModal(+card.dataset.i, card));
+    });
+  };
+
   /* showreel: autoplay muted loop, only while on screen. Hidden if the file is missing. */
   function initReel(src) {
-    const reel = document.getElementById("reel");
+    const reel = $("reel");
     if (!reel || !src) return;
     const v = reel.querySelector("video");
     v.muted = true; v.loop = true; v.autoplay = true;
@@ -91,7 +144,6 @@
       v.play().catch(() => {});
     });
     v.src = src;
-    // play only while on screen, pause when scrolled away
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
         entries.forEach((e) => {
@@ -105,15 +157,24 @@
 
   /* ---------- HOME ---------- */
   if (page === "home") {
-    const track = document.getElementById("track");
+    const track = $("track");
     if (track) {
-      const words = ["Talking Head Edits", "Event Recaps", "Reels", "UGC Edits", "DTC Ads", "Motion Design", "AI Video", "AI UGC"];
-      const run = words.concat(words).map((w) => `<span>${w}</span><span>✦</span>`).join("");
+      const words = ["AI UGC", "UGC Edits", "DTC Ads", "Hooks that convert", "Cut every 2-3 seconds", "Motion Design", "Talking Heads", "Event Recaps"];
+      const run = words.concat(words).map((w) => `<span>${w}</span><span aria-hidden="true">✦</span>`).join("");
       track.innerHTML = run + run;
     }
 
-    /* trusted by */
-    const trusted = document.getElementById("trusted"), logos = document.getElementById("logos");
+    const bar = $("statbar");
+    if (bar) {
+      const stats = (A.stats || []).slice();
+      if ((A.thirtyDay || {}).on) stats.splice(1, 0, { n: A.thirtyDay.big, l: A.thirtyDay.label });
+      bar.innerHTML = stats.slice(0, 4).map((s) => `<div class="s ${s.hero ? "hero-stat" : ""}"><b>${esc(s.n)}</b><span>${esc(s.l)}</span></div>`).join("");
+      const note = $("statnote");
+      if (note && A.views) note.textContent = A.views.note || "";
+    }
+
+    /* trusted by (optional: shows only if window.TRUSTED exists in data.js) */
+    const trusted = $("trusted"), logos = $("logos");
     if (trusted && logos && Array.isArray(window.TRUSTED) && window.TRUSTED.length) {
       const items = window.TRUSTED.map((t) => {
         const name = esc(t.name);
@@ -122,7 +183,6 @@
           : `<span class="wm">${name}</span>`;
         return t.url ? `<a class="logo-item" href="${esc(t.url)}" target="_blank" rel="noopener" title="${name}">${inner}</a>` : `<div class="logo-item" title="${name}">${inner}</div>`;
       }).join("");
-      /* scrolling strip: two identical halves, track slides -50% for a seamless loop */
       const half = items + items;
       logos.innerHTML = `<div class="logos-track">${half}${half.replace(/<img /g, "<img aria-hidden=\"true\" ")}</div>`;
       trusted.hidden = false;
@@ -130,24 +190,39 @@
 
     initReel(S.showreel);
 
-    const tiles = document.getElementById("tiles");
+    /* featured ads */
+    const feat = $("featured");
+    if (feat) {
+      AVAIL().then(({ by, ok }) => {
+        let items = (A.featured || []).map((t) => P.find((p) => p.title === t)).filter((p) => p && ok.has(p.title));
+        if (!items.length) items = AD_CATS.reduce((a, k) => a.concat(by[k].slice(0, 2)), []);
+        list = items;
+        feat.innerHTML = items.length
+          ? items.map((p, i) => cardHTML(p, i, C[p.cat].title)).join("")
+          : `<div class="empty">New ads are being added. Check back soon.</div>`;
+        wireCards(feat, true);
+      });
+    }
+
+    /* why me (short) */
+    const why = $("why");
+    if (why) why.innerHTML = (A.principles || []).slice(0, 4).map((p) => `<div class="w"><span class="n mono">${esc(p.n)}</span><h3>${esc(p.t)}</h3><p>${esc(p.short)}</p></div>`).join("");
+
+    /* more work: everything that is not an ad category */
+    const tiles = $("tiles");
     if (tiles) {
       AVAIL().then(({ by }) => {
-        tiles.innerHTML = Object.entries(C).map(([k, c]) => {
-          const first = by[k][0];
-          const n = by[k].length;
+        const keys = Object.keys(C).filter((k) => AD_CATS.indexOf(k) < 0);
+        tiles.innerHTML = keys.map((k, idx) => {
+          const c = C[k], first = by[k][0], n = by[k].length;
           return `<a class="tile" href="${c.page}" data-cat="${k}">
             <div class="bg"></div>
-            ${first ? `<video muted loop playsinline preload="metadata" src="${esc(first.video)}#t=0.5" onerror="this.remove()"></video>` : ""}
-            <span class="num mono">${c.num}</span>
+            ${first ? `<video muted loop playsinline preload="metadata" src="${esc(first.video)}#t=0.5" aria-hidden="true" tabindex="-1" onerror="this.remove()"></video>` : ""}
+            <span class="num mono">${String(idx + 1).padStart(2, "0")}</span>
             ${n ? `<span class="count mono">${n} ${n === 1 ? "video" : "videos"}</span>` : ""}
             <h3>${c.title}</h3><p>${c.blurb}</p><span class="go">Watch the work →</span>
           </a>`;
-        }).join("") + `<a class="tile" href="results.html" data-cat="results">
-            <div class="bg"></div>
-            <span class="num mono">${String(Object.keys(C).length + 1).padStart(2, "0")}</span>
-            <h3>Results</h3><p>The numbers behind the work.</p><span class="go">See the results →</span>
-          </a>`;
+        }).join("");
         tiles.querySelectorAll(".tile").forEach((t) => {
           const v = t.querySelector("video");
           if (!v) return;
@@ -157,56 +232,84 @@
       });
     }
 
-    const chips = document.getElementById("tools");
+    const chips = $("tools");
     if (chips) chips.innerHTML = S.tools.map((t) => `<span class="chip">${esc(t)}</span>`).join("");
-    const stats = document.getElementById("stats");
+    const stats = $("stats");
     if (stats) stats.innerHTML = S.stats.map((s) => `<div class="stat"><b>${esc(s.n)}</b><span>${esc(s.l)}</span></div>`).join("");
   }
 
-  /* ---------- CATEGORY PAGE ---------- */
-  let list = [];
-  const pick = page === "pick" ? (window.PICKS || {})[body.dataset.pick] : null;
-  if (C[page] || pick) {
-    const c = C[page];
-    document.getElementById("head").innerHTML = pick
-      ? `<div class="wrap"><span class="num mono">Selected work</span><h1>${esc(pick.title)}</h1><p>${esc(pick.blurb)}</p></div>`
-      : `<div class="wrap"><span class="num mono">${c.num}</span><h1>${c.title}</h1><p>${c.blurb}</p></div>`;
-    const grid = document.getElementById("grid");
-    AVAIL().then(({ by, ok }) => {
-      list = pick ? pick.items.map((t) => P.find((p) => p.title === t)).filter((p) => p && ok.has(p.title)) : by[page];
-      grid.innerHTML = list.length ? list.map((p, i) => `
-        <button class="card" data-i="${i}" aria-label="Play ${esc(p.title)}">
-          <div class="thumb" style="aspect-ratio:${ratioCSS(p.ratio)}">
-            ${p.poster ? `<img src="${esc(p.poster)}" alt="" loading="lazy">` : ""}
-            <video muted loop playsinline preload="metadata" src="${esc(p.video)}#t=0.5"></video>
-            <span class="play">▶</span>
+  /* ---------- AD WORK PAGE: AI UGC + UGC + DTC on one page ---------- */
+  if (page === "ads") {
+    const hp = $("ads-proof");
+    if (hp) hp.innerHTML = proofHTML() + `<p class="statnote">${esc((A.views || {}).note || "")}</p>`;
+    const host = $("ad-sections"), jump = $("jump");
+    AVAIL().then(({ by }) => {
+      list = [];
+      let html = "", chips = "";
+      AD_CATS.forEach((k) => {
+        const items = by[k];
+        if (!items.length) return;
+        const c = C[k], start = list.length;
+        list = list.concat(items);
+        chips += `<a class="btn" href="#sec-${k}">${c.title} <span class="mono">${items.length}</span></a>`;
+        html += `<section class="ad-sec" id="sec-${k}" aria-labelledby="h-${k}">
+          <div class="wrap">
+            <div class="sec-head">
+              <div><div class="eyebrow mono">${items.length} ${items.length === 1 ? "video" : "videos"}</div>
+              <h2 class="big" id="h-${k}">${c.title}</h2>
+              <p class="lead">${c.blurb}</p></div>
+              <a class="btn" href="${c.page}" target="_blank" rel="noopener">Open ${c.title} page ↗<span class="sr"> (opens in a new tab)</span></a>
+            </div>
+            <div class="grid">${items.map((p, j) => cardHTML(p, start + j)).join("")}</div>
           </div>
-          <div class="meta"><h3>${esc(p.title)}</h3>
-          <div class="sub">${esc([p.client, p.year].filter(Boolean).join(" · "))}</div></div>
-        </button>`).join("") : `<div class="empty">New work is being added to this page. Check back soon.</div>`;
-
-      grid.querySelectorAll(".card").forEach((card) => {
-        const thumb = card.querySelector(".thumb");
-        const v = thumb.querySelector("video");
-        v.addEventListener("loadedmetadata", () => {
-          if (v.videoWidth && v.videoHeight) thumb.style.aspectRatio = v.videoWidth + " / " + v.videoHeight;
-        });
-        card.addEventListener("mouseenter", () => v.play().catch(() => {}));
-        card.addEventListener("mouseleave", () => { v.pause(); v.currentTime = 0.5; });
-        card.addEventListener("click", () => openModal(+card.dataset.i));
+        </section>`;
       });
+      host.innerHTML = html || `<div class="wrap"><div class="empty">New ads are being added. Check back soon.</div></div>`;
+      if (jump) jump.innerHTML = chips;
+      wireCards(host);
+    });
+  }
 
-      const other = document.getElementById("other");
-      if (other) other.innerHTML = Object.entries(C).filter(([k]) => k !== page)
-        .map(([, o]) => `<a class="btn" href="${o.page}">${o.title} →</a>`).join("") + `<a class="btn" href="results.html">Results →</a>`;
+  /* ---------- WORKFLOW PAGE ---------- */
+  if (page === "workflow") {
+    const pr = $("principles");
+    if (pr) pr.innerHTML = (A.principles || []).map((p) => `<div class="pc"><span class="n mono">${esc(p.n)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div>`).join("");
+    const st = $("steps");
+    if (st) st.innerHTML = (A.process || []).map((s, i) => `<li><span class="dot mono">${String(i + 1).padStart(2, "0")}</span><div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></li>`).join("");
+    const ck = $("checks");
+    if (ck) ck.innerHTML = (A.checks || []).map((c) => `<div class="pc"><span class="n mono">${esc(c.n)}</span><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div>`).join("");
+    const cl = $("checks-line");
+    if (cl) cl.textContent = A.checksLine || "";
+    const hp = $("wf-proof");
+    if (hp) hp.innerHTML = proofHTML();
+  }
+
+  /* ---------- CATEGORY PAGE ---------- */
+  if (C[page]) {
+    const c = C[page];
+    const isAd = AD_CATS.indexOf(page) >= 0;
+    $("head").innerHTML = `<div class="wrap"><span class="num mono">${c.num}</span><h1>${c.title}</h1>
+      ${isAd ? proofHTML() : ""}
+      <p>${c.blurb}</p>
+      ${isAd ? `<div class="head-links"><a class="btn solid" href="ads.html">See all ad work →</a><a class="btn" href="workflow.html">How I make them</a></div>` : ""}
+    </div>`;
+    const grid = $("grid");
+    AVAIL().then(({ by }) => {
+      list = by[page];
+      grid.innerHTML = list.length ? list.map((p, i) => cardHTML(p, i)).join("") : `<div class="empty">New work is being added to this page. Check back soon.</div>`;
+      wireCards(grid);
+      const other = $("other");
+      if (other) other.innerHTML = [["Ad work", "ads.html"]].concat(Object.entries(C).filter(([k]) => k !== page).map(([, o]) => [o.title, o.page]))
+        .map(([t, h]) => `<a class="btn" href="${h}">${t} →</a>`).join("");
     });
   }
 
   /* ---------- MODAL ---------- */
-  const modal = document.getElementById("modal");
-  let cur = 0;
-  function openModal(i) {
+  const modal = $("modal");
+  let cur = 0, lastFocus = null;
+  function openModal(i, trigger) {
     if (!modal || !list.length) return;
+    if (trigger) lastFocus = trigger;
     cur = (i + list.length) % list.length;
     const p = list[cur];
     const row = (k, v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : "";
@@ -220,8 +323,8 @@
         <dl>${row("Client", p.client)}${row("Year", p.year)}${row("Role", p.role)}${row("Tools", (p.tools || []).join(", "))}</dl>
         <p>${esc(p.brief)}</p>
         <div class="modal-bar">
-          <button class="sq" id="prev" aria-label="Previous">←</button>
-          <button class="sq" id="next" aria-label="Next">→</button>
+          <button class="sq" id="prev" aria-label="Previous video">←</button>
+          <button class="sq" id="next" aria-label="Next video">→</button>
           <button class="sq close" id="close" aria-label="Close">✕</button>
         </div>
       </div></div>`;
@@ -234,11 +337,13 @@
     modal.querySelector("#prev").onclick = () => openModal(cur - 1);
     modal.querySelector("#next").onclick = () => openModal(cur + 1);
     modal.querySelector("#close").onclick = closeModal;
+    modal.querySelector("#close").focus();
   }
   function closeModal() {
     modal.classList.remove("open");
     modal.innerHTML = "";
     document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   if (modal) {
     modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
@@ -247,6 +352,13 @@
       if (e.key === "Escape") closeModal();
       if (e.key === "ArrowRight") openModal(cur + 1);
       if (e.key === "ArrowLeft") openModal(cur - 1);
+      if (e.key === "Tab") { /* keep focus inside the dialog */
+        const f = modal.querySelectorAll("button, video");
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
   }
 })();

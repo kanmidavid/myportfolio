@@ -230,3 +230,123 @@ footer small{color:var(--foot-muted)}
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
+
+/* ============================================================
+   E-COMMERCE ADS REBUILD: proof, why me, ad work, workflow
+   ============================================================ */
+.skip{position:absolute;left:-9999px;top:8px;background:var(--lime);color:var(--on-lime);padding:10px 18px;border-radius:99px;font-weight:700;z-index:300;border:2px solid var(--text)}
+.skip:focus{left:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lead{font-size:1.15rem;color:var(--soft);max-width:48ch}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.sec-head h2.big{margin-bottom:10px}
+.sec-head .lead{margin:0}
+
+/* home: proof strip under the hero */
+.hero{padding-bottom:20px}
+.statbar{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.statbar .s{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.statbar .s b{font-size:clamp(1.9rem,3.8vw,3rem);letter-spacing:-.045em;line-height:1;font-weight:800}
+.statbar .s span{color:var(--muted);font-size:.95rem;line-height:1.3}
+.statbar .s.hero-stat{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
+.statbar .s.hero-stat span{color:rgba(10,10,10,.78);font-weight:500}
+.statnote{color:var(--muted);font-size:.82rem;margin-top:10px}
+.marquee{margin-top:26px}
+
+/* the big promise line on ad pages */
+.promise{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 16px}
+.p-main{display:inline-flex;align-items:baseline;gap:12px;background:var(--lime);color:var(--on-lime);padding:12px 22px;border-radius:99px;border:2px solid var(--solid-border)}
+.p-main b{font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.045em;line-height:1;font-weight:800}
+.p-main span{font-weight:700;font-size:1.05rem}
+.p-main.alt{background:var(--surface);color:var(--text);border-color:var(--text)}
+.head-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ads-head{padding-bottom:30px}
+.ads-head h1 em{font-style:normal;color:var(--accent)}
+.ads-head p{margin-top:6px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.jump .btn{padding:10px 18px;font-size:.95rem}
+.jump .btn .mono{background:var(--lime);color:var(--on-lime);border-radius:99px;padding:2px 9px;font-size:.72rem}
+
+/* cards: category chip on featured cards */
+.chip-cat{position:absolute;left:12px;top:12px;z-index:2;background:rgba(10,10,10,.82);color:#22e26b;padding:5px 11px;border-radius:99px;font-size:.7rem}
+.grid{padding-bottom:10px}
+.ad-sec{padding:54px 0 30px;border-top:1px solid var(--line)}
+.ad-sec:first-of-type{border-top:0}
+
+/* why me */
+.why-sec{background:var(--surface);border-block:1px solid var(--line)}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.why .w,.pc{background:var(--bg);border:2px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px;transition:.2s}
+.why .w:hover,.pc:hover{border-color:var(--text);transform:translateY(-3px)}
+.n{color:var(--accent)}
+.why h3,.pc h3{font-size:1.3rem;letter-spacing:-.03em;line-height:1.1;font-weight:800}
+.why p,.pc p{color:var(--soft);font-size:.98rem}
+.band{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:26px;border:2px solid var(--text);background:var(--bg);border-radius:var(--r);padding:20px 24px}
+.band div b{display:block;font-size:1.35rem;letter-spacing:-.03em}
+.band div span{color:var(--muted)}
+.big-band{background:var(--surface);padding:30px 32px}
+.big-band div b{font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.04em;line-height:1.05}
+.cta-band{padding:30px 0 70px}
+
+/* workflow page */
+.pcs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pcs.four{grid-template-columns:repeat(4,1fr)}
+.pc{background:var(--surface)}
+.alt-sec{background:var(--surface);border-block:1px solid var(--line)}
+.steps{list-style:none;display:grid;gap:0;max-width:760px;position:relative}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:0 0 26px;position:relative}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:27px;top:44px;bottom:0;width:2px;background:var(--line-strong)}
+.steps .dot{width:56px;height:56px;border-radius:50%;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;font-weight:700;border:2px solid var(--solid-border)}
+.steps h3{font-size:1.35rem;letter-spacing:-.03em;margin-top:2px}
+.steps p{color:var(--soft)}
+
+/* trusted-by strip (appears only if TRUSTED is defined in data.js) */
+.trusted{padding:44px 0}
+.logos{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.logos-track{display:flex;gap:46px;width:max-content;align-items:center;animation:slide 40s linear infinite}
+.logo-item{display:flex;align-items:center;height:42px;opacity:.85}
+.logo-item img{height:100%;width:auto;max-width:140px;object-fit:contain}
+.logo-item .wm{font-weight:800;font-size:1.3rem;letter-spacing:-.03em;color:var(--soft)}
+
+@media(max-width:980px){
+  .statbar{grid-template-columns:repeat(2,1fr)}
+  .why,.pcs.four{grid-template-columns:repeat(2,1fr)}
+  .pcs{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:620px){
+  .statbar{gap:10px}
+  .statbar .s{padding:14px 16px}
+  .why,.pcs,.pcs.four{grid-template-columns:1fr}
+  .p-main{padding:10px 18px}
+  .band,.big-band{padding:20px}
+  .sec-head{align-items:flex-start}
+  .ad-sec{padding:40px 0 20px}
+}
+@media(prefers-reduced-motion:reduce){.logos-track{animation:none}}
+
+/* home proof strip sits full width under the hero */
+.hero .wrap.hero-proof{display:block}
+.statbar .s b{white-space:nowrap}
+/* featured grid: every thumbnail the same shape, so the rows stay neat */
+.grid.uniform{align-items:stretch}
+.grid.uniform .thumb{aspect-ratio:4/5!important}
+.grid.uniform .card{display:flex;flex-direction:column}
+.grid.uniform .meta{margin-top:auto}
+
+/* ad-page header: keep the proof note small */
+.page-head .statnote{font-size:.85rem;color:var(--muted);margin:0 0 16px;max-width:none}
+.page-head .promise{margin-top:14px;margin-bottom:8px}
+
+/* phones: headline and proof first, small portrait */
+@media(max-width:860px){
+  .hero{padding-top:26px}
+  .portrait{order:-1;width:112px;margin:0 0 6px}
+  .portrait::before{transform:translate(6px,6px) rotate(3deg);border-radius:22px}
+  .portrait img{aspect-ratio:1/1;border-radius:22px;border-width:2px}
+  .portrait .sticker{display:none}
+  .hero p.sub{font-size:1.05rem}
+  .cta-row{margin-top:20px}
+  .statbar{margin-top:24px}
+}
+section[id],.ad-sec{scroll-margin-top:84px}
+@media(max-width:860px){.hero .wrap{gap:16px}.cta-row .btn{padding:12px 18px;font-size:.95rem}}
