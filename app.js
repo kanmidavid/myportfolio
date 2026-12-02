@@ -32,7 +32,7 @@
     root.dataset.theme = t;
     if (save) { try { localStorage.setItem(KEY, t); } catch (e) {} }
     const m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", t === "dark" ? "#0a0a0a" : "#f6f5f1");
+    if (m) m.setAttribute("content", t === "dark" ? "#0a0a0a" : "#ffffff");
     const b = $("theme-toggle");
     if (b) {
       b.setAttribute("aria-pressed", String(t === "dark"));
@@ -80,6 +80,16 @@
       list.insertBefore(li, list.lastElementChild);
     }).catch(() => {});
   }
+
+  /* floating photo, bottom right, on every page */
+  const fl = document.createElement("a");
+  fl.className = "float-me";
+  fl.href = "#contact";
+  fl.setAttribute("aria-label", "Hi, I'm Kanmi. Get in touch");
+  fl.innerHTML = `<span class="bubble mono">Hi, I'm Kanmi 👋</span><img src="assets/images/kanmi.jpg" alt="Kanmi David smiling, wearing a white tee" onerror="this.parentNode.hidden=true"><i class="dot" aria-hidden="true"></i>`;
+  body.appendChild(fl);
+  if (window.innerWidth > 620) setTimeout(() => fl.classList.add("show"), 1400);
+  setTimeout(() => fl.classList.remove("show"), 5600);
 
   /* footer */
   const foot = $("contact");
@@ -201,15 +211,19 @@
 
     initReel(S.showreel);
 
-    /* featured ads */
+    /* the collage: every ad video (AI UGC, UGC, DTC) mixed at random on each visit.
+       The ElevenLabs videos are always in it. */
     const feat = $("featured");
     if (feat) {
-      AVAIL().then(({ by, ok }) => {
-        let items = (A.featured || []).map((t) => P.find((p) => p.title === t)).filter((p) => p && ok.has(p.title));
-        if (!items.length) items = AD_CATS.reduce((a, k) => a.concat(by[k].slice(0, 2)), []);
+      AVAIL().then(({ by }) => {
+        const shuffle = (arr) => { const x = arr.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+        const pool = AD_CATS.reduce((acc, k) => acc.concat(by[k]), []);
+        const must = pool.filter((p) => /^ElevenLabs/i.test(p.title));
+        const rest = shuffle(pool.filter((p) => must.indexOf(p) < 0));
+        const items = shuffle(must.concat(rest.slice(0, Math.max(0, 11 - must.length))));
         list = items;
         feat.innerHTML = items.length
-          ? items.map((p, i) => cardHTML(p, i, C[p.cat].title)).join("")
+          ? items.map((p, i) => cardHTML(p, i, C[p.cat].title)).join("") + `<a class="tile-cta" href="ads.html"><span class="mono">All ad work</span><b>See every ad →</b></a>`
           : `<div class="empty">New ads are being added. Check back soon.</div>`;
         wireCards(feat, true);
       });

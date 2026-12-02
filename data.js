@@ -277,10 +277,10 @@ window.PROJECTS = [
     client: "ElevenLabs",
     year: "2026",
     role: "AI video creator and editor",
-    tools: ["ElevenCreative", "HeyGen Avatar 6", "Adobe Premiere pro"],
+    tools: ["ElevenCreative", "HeyGen Avatar 6"],
     video: "assets/videos/elevenlabs-heygen-avatar.mp4",
     poster: "",
-    brief: "A paid ad for ElevenLabs showing HeyGen Avatar 6 inside ElevenCreative. A fast-paced, realistic AI-generated story: a girl rushes into a sleeping guy's room, he wakes, jumps on his PC and starts generating. Built around a hook in the first second and a cut every 2-3 seconds. Over 500K views on TikTok."
+    brief: "A paid ad for ElevenLabs showing HeyGen Avatar 6 inside ElevenCreative. A fast-paced, realistic AI-generated story: a girl rushes into a sleeping guy's room, he wakes, jumps on his PC and starts generating. Built around a hook in the first second and a cut every 2-3 seconds. Over 60 million views."
   },
   {
     cat: "aiugc",
@@ -288,7 +288,7 @@ window.PROJECTS = [
     client: "ElevenLabs",
     year: "2026",
     role: "AI video creator and editor",
-    tools: ["ElevenCreative", "Seedance 2.5 Flash", "Adobe Premiere Pro"],
+    tools: ["ElevenCreative", "Seedance 2.5 Flash"],
     video: "assets/videos/elevenlabs-seedance-flash.mp4",
     poster: "",
     brief: "A realistic AI-generated video ad for ElevenLabs promoting Seedance 2.5 Flash in ElevenCreative, the faster, more cost-effective version of Seedance 2.5. Generated and edited to show the speed and realism of the model in a single scroll."
@@ -299,7 +299,7 @@ window.PROJECTS = [
     client: "ElevenLabs",
     year: "2026",
     role: "AI video creator and editor",
-    tools: ["ElevenCreative", "Eleven v4", "Adobe Premiere pro"],
+    tools: ["ElevenCreative", "Eleven v4"],
     video: "assets/videos/elevenlabs-spooky-stories.mp4",
     poster: "",
     brief: "A Halloween ad for ElevenLabs promoting Eleven v4 for spooky storytelling. A 3D animation-style video that shows how an audio tag like [whispers] or [shouts] changes the way a character delivers a line."
@@ -321,7 +321,7 @@ window.PROJECTS = [
     client: "Thinbi",
     year: "2026",
     role: "Video editor",
-    tools: ["CapCut", "Seedance 2.0 fast"],
+    tools: ["CapCut"],
     video: "assets/videos/thinbi-nad-ugc.mp4",
     poster: "",
     brief: "A UGC ad for Thinbi, a supplement brand, built around its NAD+ capsule: a daily capsule that combines resveratrol and urolithin A with 12 actives in total, positioned around cellular energy and mitochondrial support. Cut in a native, creator-style format with a strong opening hook, captions and tight pacing so the product's key points land inside a single scroll."
@@ -332,7 +332,7 @@ window.PROJECTS = [
     client: "Greens powder",
     year: "2026",
     role: "AI video creator and editor",
-    tools: ["Higgsfield", "Seedance 2.0 fast", "Nano Banana Pro", "CapCut"],
+    tools: ["Higgsfield", "Seedance", "Nano Banana Pro", "CapCut"],
     video: "assets/videos/greens-powder-aiugc.mp4",
     poster: "",
     brief: "An AI UGC ad for a greens powder. An AI-generated creator speaks straight to camera with the product, built around a strong opening hook, bold captions and tight pacing in a native, creator-style format."
@@ -343,7 +343,7 @@ window.PROJECTS = [
     client: "Faceted (Kavi Studios venture)",
     year: "2026",
     role: "AI video creator and editor",
-    tools: ["Higgsfield", "Seedance 2.0", "Nano Banana Pro", "CapCut"],
+    tools: ["Higgsfield", "Seedance", "Nano Banana Pro", "CapCut"],
     video: "assets/videos/faceted-aiugc.mp4",
     poster: "",
     brief: "An AI UGC ad for Faceted, a skincare product that matches people to the right skin type and ingredients. An AI-generated creator talks straight to camera, with a clear hook, captions and tight pacing."
@@ -354,7 +354,7 @@ window.PROJECTS = [
     client: "Hoodie brand",
     year: "2026",
     role: "AI video creator and editor",
-    tools: ["Higgsfield", "Seedance 2.0", "Nano Banana Pro", "CapCut"],
+    tools: ["Higgsfield", "Seedance", "Nano Banana Pro", "CapCut"],
     video: "assets/videos/hoodie-aiugc.mp4",
     poster: "",
     brief: "An AI UGC ad for a hoodie brand. An AI-generated creator shows and wears the product in a native, creator-style format with a sharp hook, captions and tight pacing."
