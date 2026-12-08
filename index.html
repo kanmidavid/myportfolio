@@ -59,6 +59,63 @@
     </div>
   </section>
 
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow mono">Now showing</div>
+          <h2 class="big">The gallery.</h2>
+          <p class="lead">AI realism images made for ElevenLabs carousels on TikTok. Real skin, real light, real mess.</p>
+        </div>
+      </div>
+      <div class="wall" id="wall">
+        <figure class="frame" data-depth="0.04">
+          <button class="mat" type="button" data-src="assets/images/gallery/00-cover.jpg" data-cap="Cover · This is AI" aria-label="View This is AI full size">
+            <img src="assets/images/gallery/00-cover.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="AI-generated realism image for ElevenLabs: This is AI">
+          </button>
+          <figcaption class="plaque"><b class="mono">Cover</b><span>This is AI</span><em class="mono">ElevenLabs · AI image · Carousel cover</em></figcaption>
+        </figure>
+        <figure class="frame" data-depth="0.09">
+          <button class="mat" type="button" data-src="assets/images/gallery/01-pillow-creases.jpg" data-cap="01 · Pillow creases" aria-label="View Pillow creases full size">
+            <img src="assets/images/gallery/01-pillow-creases.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="AI-generated realism image for ElevenLabs: Pillow creases">
+          </button>
+          <figcaption class="plaque"><b class="mono">01</b><span>Pillow creases</span><em class="mono">ElevenLabs · AI image · Skin detail</em></figcaption>
+        </figure>
+        <figure class="frame" data-depth="0.02">
+          <button class="mat" type="button" data-src="assets/images/gallery/02-neck-lines.jpg" data-cap="02 · Neck lines" aria-label="View Neck lines full size">
+            <img src="assets/images/gallery/02-neck-lines.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="AI-generated realism image for ElevenLabs: Neck lines">
+          </button>
+          <figcaption class="plaque"><b class="mono">02</b><span>Neck lines</span><em class="mono">ElevenLabs · AI image · Skin detail</em></figcaption>
+        </figure>
+        <figure class="frame" data-depth="0.07">
+          <button class="mat" type="button" data-src="assets/images/gallery/03-fingerprints-smudges.jpg" data-cap="03 · Fingerprints and smudges" aria-label="View Fingerprints and smudges full size">
+            <img src="assets/images/gallery/03-fingerprints-smudges.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="AI-generated realism image for ElevenLabs: Fingerprints and smudges">
+          </button>
+          <figcaption class="plaque"><b class="mono">03</b><span>Fingerprints and smudges</span><em class="mono">ElevenLabs · AI image · Surface detail</em></figcaption>
+        </figure>
+        <figure class="frame" data-depth="0.03">
+          <button class="mat" type="button" data-src="assets/images/gallery/04-palm-lines.jpg" data-cap="04 · Palm lines" aria-label="View Palm lines full size">
+            <img src="assets/images/gallery/04-palm-lines.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="AI-generated realism image for ElevenLabs: Palm lines">
+          </button>
+          <figcaption class="plaque"><b class="mono">04</b><span>Palm lines</span><em class="mono">ElevenLabs · AI image · Skin detail</em></figcaption>
+        </figure>
+        <figure class="frame" data-depth="0.08">
+          <button class="mat" type="button" data-src="assets/images/gallery/05-light-through-fabric.jpg" data-cap="05 · Light through fabric" aria-label="View Light through fabric full size">
+            <img src="assets/images/gallery/05-light-through-fabric.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="AI-generated realism image for ElevenLabs: Light through fabric">
+          </button>
+          <figcaption class="plaque"><b class="mono">05</b><span>Light through fabric</span><em class="mono">ElevenLabs · AI image · Light and texture</em></figcaption>
+        </figure>
+        <figure class="frame" data-depth="0.05">
+          <button class="mat" type="button" data-src="assets/images/gallery/06-flyaway-hairs.jpg" data-cap="06 · Flyaway hairs" aria-label="View Flyaway hairs full size">
+            <img src="assets/images/gallery/06-flyaway-hairs.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="AI-generated realism image for ElevenLabs: Flyaway hairs">
+          </button>
+          <figcaption class="plaque"><b class="mono">06</b><span>Flyaway hairs</span><em class="mono">ElevenLabs · AI image · Hair detail</em></figcaption>
+        </figure>
+      </div>
+      <p class="wall-note mono">ElevenLabs carousel images, 2026 · Tap any frame to view it full size</p>
+    </div>
+  </section>
+
   <section class="why-sec" id="how">
     <div class="wrap">
       <div class="sec-head">
@@ -114,5 +171,36 @@
 <script src="data.js"></script>
 <script src="ads-data.js"></script>
 <script src="app.js"></script>
+<div class="lightbox" id="lightbox" hidden><button class="lb-close" type="button" aria-label="Close">&times;</button><figure><img alt=""><figcaption class="mono"></figcaption></figure></div>
+<script>
+(function(){
+  var wall=document.getElementById("wall"); if(!wall) return;
+  var frames=[].slice.call(wall.querySelectorAll(".frame"));
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+    frames.forEach(function(f){io.observe(f)});
+  } else frames.forEach(function(f){f.classList.add("in")});
+  if(!reduce){
+    var ticking=false;
+    var update=function(){
+      ticking=false;
+      var vh=window.innerHeight;
+      frames.forEach(function(f){
+        var r=f.getBoundingClientRect(); if(r.bottom<-100||r.top>vh+100) return;
+        var d=parseFloat(f.dataset.depth)||0.05, c=(r.top+r.height/2)-vh/2;
+        f.style.setProperty("--py",(-c*d).toFixed(1)+"px");
+      });
+    };
+    window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+    window.addEventListener("resize",update); update();
+  }
+  var lb=document.getElementById("lightbox"), img=lb.querySelector("img"), cap=lb.querySelector("figcaption"), last=null;
+  var close=function(){lb.hidden=true;document.body.classList.remove("lb-open");if(last)last.focus()};
+  wall.addEventListener("click",function(e){var b=e.target.closest(".mat"); if(!b) return; last=b; img.src=b.dataset.src; img.alt=b.querySelector("img").alt; cap.textContent=b.dataset.cap; lb.hidden=false; document.body.classList.add("lb-open"); lb.querySelector(".lb-close").focus()});
+  lb.addEventListener("click",function(e){if(e.target===lb||e.target.classList.contains("lb-close")) close()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lb.hidden) close()});
+})();
+</script>
 </body>
 </html>
